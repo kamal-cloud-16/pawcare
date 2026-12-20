@@ -1,0 +1,76 @@
+{
+  "dog": {
+    "maintenance": {
+      "label": "Healthy adult",
+      "morning": ["Half the day's complete dog food", "1 tbsp plain cooked pumpkin mixed in"],
+      "afternoon": ["A few carrot sticks or apple slices (no seeds) as a snack"],
+      "dinner": ["Half the day's complete dog food", "A little plain boiled chicken (no skin, bones or seasoning)"],
+      "tip": "Split the daily amount on the food pack across meals, and keep treats under 10% of daily calories."
+    },
+    "weight_loss": {
+      "label": "Weight loss",
+      "morning": ["Measured portion of complete food (weigh it, don't guess)", "Steamed green beans to add volume"],
+      "afternoon": ["Cucumber or carrot sticks instead of biscuits"],
+      "dinner": ["Measured portion of complete food", "Plain boiled chicken breast in place of part of the kibble"],
+      "tip": "Aim for slow loss of about 1–2% of body weight per week. Ask your vet for a target weight and add longer walks."
+    },
+    "weight_gain": {
+      "label": "Weight gain",
+      "morning": ["Complete food, slightly larger portion", "1 plain scrambled or boiled egg"],
+      "afternoon": ["Small extra meal: complete food with a spoon of plain cooked rice"],
+      "dinner": ["Complete food with plain cooked chicken or lean meat"],
+      "tip": "Add food gradually and weigh weekly. Sudden weight loss can signal illness, so see a vet first."
+    },
+    "puppy": {
+      "label": "Puppy",
+      "morning": ["Puppy formula food, soaked if under 3 months"],
+      "afternoon": ["Puppy formula food (3–4 small meals a day until about 6 months)"],
+      "dinner": ["Puppy formula food", "Fresh water always available"],
+      "tip": "Use a food labelled for growth. Large-breed puppies need a large-breed puppy formula for healthy bones."
+    },
+    "senior": {
+      "label": "Senior",
+      "morning": ["Senior formula food, softened with warm water if chewing is hard"],
+      "afternoon": ["Blueberries or pumpkin as a light snack"],
+      "dinner": ["Senior formula food", "Omega-3 supplement if your vet recommends it"],
+      "tip": "Older dogs often need fewer calories but good-quality protein. Book a vet check every 6 months."
+    }
+  },
+  "cat": {
+    "maintenance": {
+      "label": "Healthy adult",
+      "morning": ["Half the day's complete wet cat food"],
+      "afternoon": ["A small portion of complete dry food in a puzzle feeder"],
+      "dinner": ["Half the day's complete wet cat food", "Fresh water in a wide bowl or fountain"],
+      "tip": "Cats are obligate carnivores and need complete cat food with taurine. Several small meals suit them best."
+    },
+    "weight_loss": {
+      "label": "Weight loss",
+      "morning": ["Measured wet food portion (wet food is more filling per calorie)"],
+      "afternoon": ["A few pieces of plain cooked chicken as a treat, counted in the day's total"],
+      "dinner": ["Measured wet food portion"],
+      "tip": "Cats must lose weight slowly. Never starve a cat: going without food can cause serious liver disease."
+    },
+    "weight_gain": {
+      "label": "Weight gain",
+      "morning": ["High-calorie complete wet food, warmed slightly to boost smell"],
+      "afternoon": ["Extra small meal of complete food"],
+      "dinner": ["Complete wet food with a little plain cooked fish or chicken"],
+      "tip": "A cat that stops eating or loses weight needs a vet visit, as it can be a sign of illness."
+    },
+    "kitten": {
+      "label": "Kitten",
+      "morning": ["Kitten formula wet food"],
+      "afternoon": ["Kitten formula dry food (3–4 meals a day until 6 months)"],
+      "dinner": ["Kitten formula wet food", "Fresh water always available"],
+      "tip": "Kittens need food labelled for growth. Cow's milk upsets many cats' stomachs, so offer water instead."
+    },
+    "senior": {
+      "label": "Senior",
+      "morning": ["Senior formula wet food for extra moisture"],
+      "afternoon": ["Small portion of soft food"],
+      "dinner": ["Senior formula wet food"],
+      "tip": "Older cats can have kidney or dental problems. Watch their thirst and appetite, and see a vet twice a year."
+    }
+  }
+}

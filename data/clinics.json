@@ -1,0 +1,27 @@
+{
+  "note": "Sample, fictional clinic listings for the prototype. Names and phone numbers are placeholders, not real clinics.",
+  "cities": [
+    { "name": "Chennai", "lat": 13.0827, "lng": 80.2707 },
+    { "name": "Coimbatore", "lat": 11.0168, "lng": 76.9558 },
+    { "name": "Bengaluru", "lat": 12.9716, "lng": 77.5946 },
+    { "name": "Hyderabad", "lat": 17.385, "lng": 78.4867 },
+    { "name": "Mumbai", "lat": 19.076, "lng": 72.8777 },
+    { "name": "Delhi", "lat": 28.6139, "lng": 77.209 }
+  ],
+  "clinics": [
+    { "id": "c1", "name": "Sample Pet Emergency Centre", "area": "Anna Nagar", "city": "Chennai", "lat": 13.085, "lng": 80.2101, "phone": "+91 00000 00001", "open24": true, "hours": "24 hours", "services": ["Emergency", "Surgery"] },
+    { "id": "c2", "name": "Demo Paws Animal Clinic", "area": "Adyar", "city": "Chennai", "lat": 13.0012, "lng": 80.2565, "phone": "+91 00000 00002", "open24": false, "hours": "8 am – 10 pm", "services": ["General", "Vaccination"] },
+    { "id": "c3", "name": "Example Vet Hospital", "area": "Velachery", "city": "Chennai", "lat": 12.9815, "lng": 80.2180, "phone": "+91 00000 00003", "open24": true, "hours": "24 hours", "services": ["Emergency", "X-ray"] },
+    { "id": "c4", "name": "Placeholder Cat & Dog Care", "area": "T. Nagar", "city": "Chennai", "lat": 13.0418, "lng": 80.2341, "phone": "+91 00000 00004", "open24": false, "hours": "9 am – 9 pm", "services": ["General", "Dental"] },
+    { "id": "c5", "name": "Sample Animal Care Centre", "area": "RS Puram", "city": "Coimbatore", "lat": 11.0094, "lng": 76.9506, "phone": "+91 00000 00005", "open24": true, "hours": "24 hours", "services": ["Emergency"] },
+    { "id": "c6", "name": "Demo Pet Clinic", "area": "Peelamedu", "city": "Coimbatore", "lat": 11.0250, "lng": 77.0030, "phone": "+91 00000 00006", "open24": false, "hours": "9 am – 8 pm", "services": ["General", "Vaccination"] },
+    { "id": "c7", "name": "Example Pet Hospital", "area": "Indiranagar", "city": "Bengaluru", "lat": 12.9784, "lng": 77.6408, "phone": "+91 00000 00007", "open24": true, "hours": "24 hours", "services": ["Emergency", "ICU"] },
+    { "id": "c8", "name": "Sample Vet Clinic", "area": "Jayanagar", "city": "Bengaluru", "lat": 12.9250, "lng": 77.5938, "phone": "+91 00000 00008", "open24": false, "hours": "8 am – 9 pm", "services": ["General", "Grooming"] },
+    { "id": "c9", "name": "Demo Animal Emergency", "area": "Banjara Hills", "city": "Hyderabad", "lat": 17.4126, "lng": 78.4482, "phone": "+91 00000 00009", "open24": true, "hours": "24 hours", "services": ["Emergency", "Surgery"] },
+    { "id": "c10", "name": "Placeholder Pet Care", "area": "Kukatpally", "city": "Hyderabad", "lat": 17.4948, "lng": 78.3996, "phone": "+91 00000 00010", "open24": false, "hours": "9 am – 9 pm", "services": ["General"] },
+    { "id": "c11", "name": "Sample Pet Emergency", "area": "Andheri West", "city": "Mumbai", "lat": 19.1363, "lng": 72.8277, "phone": "+91 00000 00011", "open24": true, "hours": "24 hours", "services": ["Emergency", "ICU"] },
+    { "id": "c12", "name": "Example Vet Care", "area": "Bandra", "city": "Mumbai", "lat": 19.0596, "lng": 72.8295, "phone": "+91 00000 00012", "open24": false, "hours": "10 am – 9 pm", "services": ["General", "Dental"] },
+    { "id": "c13", "name": "Demo Animal Hospital", "area": "Saket", "city": "Delhi", "lat": 28.5245, "lng": 77.2066, "phone": "+91 00000 00013", "open24": true, "hours": "24 hours", "services": ["Emergency", "Surgery"] },
+    { "id": "c14", "name": "Sample Pet Clinic", "area": "Rajouri Garden", "city": "Delhi", "lat": 28.6415, "lng": 77.1209, "phone": "+91 00000 00014", "open24": false, "hours": "9 am – 9 pm", "services": ["General", "Vaccination"] }
+  ]
+}

@@ -1,0 +1,8 @@
+[
+  { "id": "grooming", "name": "Grooming", "emoji": "✂️", "price": 799, "unit": "session", "desc": "Bath, brush-out, nail trim and ear clean by a trained groomer." },
+  { "id": "vet", "name": "Vet check-up", "emoji": "🩺", "price": 499, "unit": "visit", "desc": "General health check, weight, vaccinations review and advice." },
+  { "id": "boarding", "name": "Boarding", "emoji": "🏠", "price": 999, "unit": "night", "perNight": true, "desc": "Overnight stay with feeding, play time and daily photo updates." },
+  { "id": "walking", "name": "Walking", "emoji": "🦮", "price": 249, "unit": "walk", "desc": "A 45-minute walk with a verified walker." },
+  { "id": "sitting", "name": "Pet sitting", "emoji": "🛋️", "price": 599, "unit": "visit", "desc": "A sitter visits your home to feed, play and check on your pet." },
+  { "id": "training", "name": "Training", "emoji": "🎓", "price": 899, "unit": "session", "desc": "One-to-one session for basic commands, leash manners or behaviour." }
+]

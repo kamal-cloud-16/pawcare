@@ -1,0 +1,54 @@
+{
+  "dog": {
+    "unsafe": [
+      { "name": "Chocolate", "note": "Theobromine is toxic; dark and baking chocolate are the most dangerous." },
+      { "name": "Grapes and raisins", "note": "Can cause sudden kidney failure, even in small amounts." },
+      { "name": "Onions, garlic, leeks, chives", "note": "Damage red blood cells, whether raw, cooked or powdered." },
+      { "name": "Xylitol (sugar-free gum, some peanut butters)", "note": "Causes a dangerous drop in blood sugar and liver damage." },
+      { "name": "Macadamia nuts", "note": "Cause weakness, tremors and fever." },
+      { "name": "Alcohol", "note": "Even small amounts are toxic." },
+      { "name": "Coffee, tea, energy drinks", "note": "Caffeine causes restlessness, fast heart rate and tremors." },
+      { "name": "Cooked bones", "note": "Splinter and can block or tear the gut." },
+      { "name": "Raw bread dough", "note": "Expands in the stomach and produces alcohol." },
+      { "name": "Avocado", "note": "Skin, pit and leaves can cause stomach upset; the pit can cause blockage." }
+    ],
+    "safe": [
+      { "name": "Carrots", "note": "Raw or cooked; a crunchy, low-calorie snack." },
+      { "name": "Apples", "note": "Remove the core and seeds." },
+      { "name": "Blueberries", "note": "Small, antioxidant-rich treat." },
+      { "name": "Plain cooked chicken", "note": "No skin, bones, salt or seasoning." },
+      { "name": "Plain cooked pumpkin", "note": "Not pie filling; good for digestion." },
+      { "name": "Plain cooked rice", "note": "Useful for mild stomach upsets." },
+      { "name": "Cooked eggs", "note": "Plain, fully cooked." },
+      { "name": "Green beans", "note": "Plain, unsalted." },
+      { "name": "Watermelon", "note": "Seedless, without the rind." },
+      { "name": "Peanut butter", "note": "Only xylitol-free, unsalted, in small amounts." }
+    ]
+  },
+  "cat": {
+    "unsafe": [
+      { "name": "Onions, garlic, chives", "note": "Damage red blood cells; cats are especially sensitive." },
+      { "name": "Chocolate", "note": "Theobromine and caffeine are toxic." },
+      { "name": "Grapes and raisins", "note": "May cause kidney damage." },
+      { "name": "Alcohol", "note": "Toxic even in small amounts." },
+      { "name": "Coffee and tea", "note": "Caffeine is toxic to cats." },
+      { "name": "Xylitol", "note": "Found in sugar-free products; avoid completely." },
+      { "name": "Raw bread dough", "note": "Expands and produces alcohol in the stomach." },
+      { "name": "Cow's milk", "note": "Many adult cats are lactose intolerant and get diarrhoea." },
+      { "name": "Raw fish (regularly)", "note": "Can destroy vitamin B1 (thiamine) over time." },
+      { "name": "Dog food as a main diet", "note": "Lacks taurine and other nutrients cats need." },
+      { "name": "Lilies (plants and pollen)", "note": "Not a food, but even a tiny amount can cause fatal kidney failure." }
+    ],
+    "safe": [
+      { "name": "Plain cooked chicken or turkey", "note": "No skin, bones or seasoning." },
+      { "name": "Cooked fish", "note": "Boneless, plain, as an occasional treat." },
+      { "name": "Cooked eggs", "note": "Plain and fully cooked." },
+      { "name": "Plain cooked pumpkin", "note": "Can help with constipation or hairballs." },
+      { "name": "Cooked carrots", "note": "Soft and in tiny pieces." },
+      { "name": "Blueberries", "note": "One or two as a treat." },
+      { "name": "Cantaloupe melon", "note": "Small pieces, no rind." },
+      { "name": "Peas", "note": "Cooked, plain." },
+      { "name": "Plain cooked rice", "note": "Small amounts only." }
+    ]
+  }
+}
