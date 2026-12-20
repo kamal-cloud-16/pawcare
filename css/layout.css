@@ -21,7 +21,7 @@
   border-bottom: 1px solid var(--line);
 }
 .brand { display: flex; align-items: center; gap: .5rem; text-decoration: none; color: var(--text); font-weight: 800; font-size: 1.1rem; }
-.brand img { width: 32px; height: 32px; }
+.brand img { width: 38px; height: 38px; }
 .topbar-actions { display: flex; align-items: center; gap: .4rem; }
 
 /* Main view */

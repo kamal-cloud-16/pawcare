@@ -1,7 +1,6 @@
-import * as auth from '../core/auth.js';
 import { col } from '../core/storage.js';
 import { pets, activePet, petName, emit } from '../core/state.js';
-import { toast, notify, notificationsOn, notificationsSupported, askNotificationPermission } from '../core/notify.js';
+import { toast, permissionState } from '../core/notify.js';
 import { openModal } from '../components/modal.js';
 import { pageHead, empty } from '../components/ui.js';
 import { icon } from '../components/icons.js';
@@ -22,12 +21,12 @@ export function render(el) {
 
   el.innerHTML = `
     ${pageHead('Reminders', 'One-time, daily or weekly care tasks', `<button class="btn sm" id="addRem">${icon('plus')} New</button>`)}
-    ${notificationsSupported() && !notificationsOn() ? `
-      <div class="card row" style="margin-bottom:.75rem">
+    ${permissionState() !== 'granted' ? `
+      <a class="card row" href="#/notifications" style="margin-bottom:.75rem;text-decoration:none;color:inherit">
         <span class="tl-icon">🔔</span>
-        <p class="grow small">Turn on notifications to get alerts while PawCare is open.</p>
-        <button class="btn ghost sm" id="enableNotif">Turn on</button>
-      </div>` : ''}
+        <p class="grow small">Get alerts on this device when reminders are due.</p>
+        <span class="btn ghost sm">Set up</span>
+      </a>` : ''}
     <div class="list">
       ${list.length ? list.map(({ r, o }) => {
         const due = r.active && !o.done && o.due <= now;
@@ -53,9 +52,6 @@ export function render(el) {
     </div>`;
 
   el.querySelectorAll('#addRem, #addRem2').forEach(b => b.addEventListener('click', openReminderForm));
-  el.querySelector('#enableNotif')?.addEventListener('click', async () => {
-    try { await askNotificationPermission(); toast('Notifications on.', 'ok'); emit('refresh'); } catch (x) { toast(x.message, 'error'); }
-  });
   el.querySelectorAll('[data-done]').forEach(b => b.addEventListener('click', () => {
     col('reminders').update(b.dataset.done, { lastDone: new Date().toISOString() });
     toast('Marked as done.', 'ok');
@@ -131,32 +127,4 @@ function openReminderForm() {
       });
     },
   });
-}
-
-// Checks every minute for reminders that just became due and alerts once per occurrence.
-export function startReminderLoop() {
-  const tick = () => {
-    if (!auth.current()) return;
-    const c = col('reminders');
-    const now = new Date();
-    let changed = false;
-    const list = c.all().map(r => {
-      if (!r.active) return r;
-      const o = occurrence(r, now);
-      const key = o.due.toISOString();
-      if (!o.done && o.due <= now && now - o.due < 12 * 3600e3 && r.notifiedFor !== key) {
-        const who = r.petId ? petName(r.petId) : '';
-        notify('PawCare reminder', who ? `${r.title} – ${who}` : r.title);
-        changed = true;
-        return { ...r, notifiedFor: key };
-      }
-      return r;
-    });
-    if (changed) {
-      c.save(list);
-      if (location.hash.startsWith('#/reminders') || location.hash.startsWith('#/home') || location.hash === '') emit('refresh');
-    }
-  };
-  setTimeout(tick, 1500);
-  setInterval(tick, 60000);
 }

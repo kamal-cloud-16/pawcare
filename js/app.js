@@ -20,6 +20,9 @@ import * as shop from './pages/shop.js';
 import * as cart from './pages/cart.js';
 import * as orders from './pages/orders.js';
 import * as more from './pages/more.js';
+import * as notifications from './pages/notifications.js';
+import { registerServiceWorker } from './core/notify.js';
+import { startScheduler } from './core/scheduler.js';
 
 const routes = {
   '/login': { page: login, public: true },
@@ -35,6 +38,7 @@ const routes = {
   '/cart': { page: cart, nav: 'shop' },
   '/orders': { page: orders, nav: 'more' },
   '/more': { page: more, nav: 'more' },
+  '/notifications': { page: notifications, nav: 'more' },
 };
 
 let renderId = 0;
@@ -79,5 +83,6 @@ on(type => {
 });
 
 window.addEventListener('hashchange', () => router());
+registerServiceWorker();
 router();
-reminders.startReminderLoop();
+startScheduler();

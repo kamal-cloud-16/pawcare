@@ -1,7 +1,8 @@
 import * as auth from '../core/auth.js';
 import { store } from '../core/storage.js';
 import { pets } from '../core/state.js';
-import { toast, notificationsOn, notificationsSupported, askNotificationPermission } from '../core/notify.js';
+import { toast, permissionState } from '../core/notify.js';
+import { raw } from '../core/storage.js';
 import { openModal } from '../components/modal.js';
 import { icon } from '../components/icons.js';
 import { disclaimer } from '../components/ui.js';
@@ -31,17 +32,13 @@ export function render(el) {
     </nav>
 
     <div class="card menu section">
-      ${notificationsSupported() ? `<button id="notif">${icon('bell')}<span>Notifications</span><span class="pill ${notificationsOn() ? 'ok' : 'grey'}" style="margin-left:auto">${notificationsOn() ? 'On' : 'Off'}</span></button>` : ''}
+      ${item('#/notifications', 'bell', 'Notifications', `<span class="pill ${permissionState() === 'granted' ? 'ok' : 'grey'}" style="margin-left:auto">${permissionState() === 'granted' ? 'On' : 'Off'}</span>`)}
       <button id="about">${icon('info')}<span>About PawCare</span>${icon('chevron')}</button>
       <button id="reset" class="danger">${icon('trash')}<span>Delete my data</span></button>
       <button id="logout" class="danger">${icon('logout')}<span>Log out</span></button>
     </div>
     <p class="fine">PawCare prototype · v1.0</p>`;
 
-  el.querySelector('#notif')?.addEventListener('click', async () => {
-    if (notificationsOn()) { toast('Notifications are on. Turn them off in your browser settings.'); return; }
-    try { await askNotificationPermission(); toast('Notifications on.', 'ok'); render(el); } catch (x) { toast(x.message, 'error'); }
-  });
   el.querySelector('#about').addEventListener('click', () => openModal({
     title: 'About PawCare',
     body: `
@@ -52,6 +49,7 @@ export function render(el) {
   el.querySelector('#reset').addEventListener('click', () => {
     if (!confirm('Delete your account and all pets, bookings, health records, reminders and cart from this browser? This cannot be undone.')) return;
     store.clearUser();
+    raw.set('db:orders', raw.get('db:orders', []).filter(o => o.userId !== user.id));
     auth.deleteAccount(user.id);
     toast('Your account and data were deleted.');
     location.hash = '#/login';

@@ -5,7 +5,7 @@ import { toast } from '../core/notify.js';
 import { pageHead, empty, money } from '../components/ui.js';
 import { icon } from '../components/icons.js';
 import { esc } from '../utils/html.js';
-import { fmtDateTime, fmtDate } from '../utils/date.js';
+import { fmtDateTime, fmtDate, todayISO } from '../utils/date.js';
 
 export const title = 'My orders';
 
@@ -25,7 +25,7 @@ export async function render(el) {
           <ul>${o.items.map(i => `<li><span>${i.qty} × ${esc(i.name)}${i.autoRefill ? ` <span class="pill">${icon('refresh')} ${i.refillDays}d</span>` : ''}</span><span>${money(i.price * i.qty)}</span></li>`).join('')}</ul>
           <div class="row" style="justify-content:space-between"><span class="muted small">${esc(o.paymentMethod)} · payment ${esc(o.paymentStatus)}</span><strong>${money(o.total)}</strong></div>
           <p class="muted small">For ${esc(o.customerName)} · ${esc(o.customerEmail)}</p>
-          ${o.nextRefillDate ? `<p class="refill-note">${icon('refresh')} Next automatic refill: ${fmtDate(o.nextRefillDate)}</p>` : ''}
+          ${o.nextRefillDate ? `<p class="refill-note">${icon('refresh')} ${o.nextRefillDate <= todayISO() ? 'Refill due now' : 'Next automatic refill'}: ${fmtDate(o.nextRefillDate)}</p>` : ''}
           <button class="btn ghost sm" data-reorder="${esc(o.orderId)}">${icon('cart')} Order again</button>
         </article>`).join('')
         : empty('No orders yet', 'Orders you place in the shop appear here.', '<a class="btn" href="#/shop">Go to shop</a>')}

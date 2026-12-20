@@ -8,8 +8,8 @@ export function render(el) {
   el.innerHTML = `
     <div class="auth">
       <div class="auth-hero">
-        <img src="assets/images/logo.svg" alt="">
-        <h1>PawCare</h1>
+        <img src="assets/images/logo.png" alt="PawCare logo">
+        <h1 class="sr-only">PawCare</h1>
         <p>Care for your dog or cat, all in one place.</p>
       </div>
       <form class="card form" id="loginForm" novalidate>

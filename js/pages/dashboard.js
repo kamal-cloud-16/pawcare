@@ -7,6 +7,8 @@ import { esc } from '../utils/html.js';
 import { age, relative, fmtDate, parseLocal, occurrence } from '../utils/date.js';
 import { load } from '../utils/data.js';
 import { HEALTH_TYPES } from './health.js';
+import { permissionState } from '../core/notify.js';
+import { store } from '../core/storage.js';
 
 export const title = 'Home';
 
@@ -54,6 +56,14 @@ export async function render(el) {
       </div>
     </section>
 
+    ${['default', 'ios-install'].includes(permissionState()) && !store.get('notifyPromptDismissed', false) ? `
+    <div class="card row" id="notifPrompt" style="margin-top:1rem">
+      <span class="tl-icon">🔔</span>
+      <p class="grow small"><strong>Turn on alerts</strong><br>Reminders, bookings, refills and orders.</p>
+      <a class="btn sm" href="#/notifications">Set up</a>
+      <button class="icon-btn" id="dismissNotif" aria-label="Dismiss">${icon('x')}</button>
+    </div>` : ''}
+
     <div class="quick-grid">
       ${quick.map(([href, ic, label, cls]) => `<a class="quick ${cls}" href="${href}"><span class="qi">${icon(ic)}</span>${label}</a>`).join('')}
     </div>
@@ -94,6 +104,10 @@ export async function render(el) {
     </section>` : ''}
   `;
 
+  el.querySelector('#dismissNotif')?.addEventListener('click', () => {
+    store.set('notifyPromptDismissed', true);
+    el.querySelector('#notifPrompt')?.remove();
+  });
   el.querySelectorAll('[data-done]').forEach(b => b.addEventListener('click', () => {
     col('reminders').update(b.dataset.done, { lastDone: new Date().toISOString() });
     emit('refresh');

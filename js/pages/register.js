@@ -9,7 +9,7 @@ export function render(el) {
   el.innerHTML = `
     <div class="auth">
       <div class="auth-hero">
-        <img src="assets/images/logo.svg" alt="">
+        <img src="assets/images/logo.png" alt="PawCare logo">
         <h1>Join PawCare</h1>
         <p>Bookings, health records, reminders and more.</p>
       </div>

@@ -1,7 +1,7 @@
 /* ---------- Auth ---------- */
 .auth { max-width: 400px; margin: 0 auto; padding-top: 1.5rem; }
 .auth-hero { text-align: center; margin-bottom: 1.25rem; }
-.auth-hero img { width: 72px; height: 72px; margin: 0 auto .75rem; }
+.auth-hero img { width: 168px; height: 168px; margin: 0 auto .5rem; filter: drop-shadow(0 6px 16px rgba(31, 58, 110, .18)); }
 .auth-hero h1 { font-size: 1.9rem; }
 .auth-hero p { color: var(--muted); margin-top: .3rem; }
 .auth .card h2 { font-size: 1.25rem; }

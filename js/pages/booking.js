@@ -1,6 +1,6 @@
 import { col } from '../core/storage.js';
 import { pets, activePet, petName, emit } from '../core/state.js';
-import { toast } from '../core/notify.js';
+import { toast, notify } from '../core/notify.js';
 import { openModal } from '../components/modal.js';
 import { pageHead, needPet, empty, money } from '../components/ui.js';
 import { icon } from '../components/icons.js';
@@ -136,15 +136,17 @@ function openBookingForm({ services, serviceId, booking }) {
         const clash = col('bookings').all().some(b =>
           b.id !== booking?.id && b.petId === pid && b.status === 'upcoming' && b.date === d.date && b.time === d.time);
         if (clash) return (err.textContent = `${petName(pid)} already has a booking at that time.`);
+        const chosenPet = pets().find(p => p.id === pid);
+        if (s.species && chosenPet && !s.species.includes(chosenPet.species)) return (err.textContent = `${s.name} is only available for ${s.species.join(' and ')}s.`);
         const nights = s.perNight ? Math.min(30, Math.max(1, Number(d.nights) || 1)) : 1;
         const data = { date: d.date, time: d.time, notes: d.notes, nights, price: s.price * nights };
 
         if (booking) {
-          col('bookings').update(booking.id, data);
-          toast('Booking rescheduled.', 'ok');
+          col('bookings').update(booking.id, { ...data, notified1h: false, notified24h: false });
+          notify('bookings', 'Booking rescheduled', `${s.name} for ${petName(pid)} moved to ${fmtDate(d.date)}, ${fmtTime(d.time)}`, { url: '#/booking', tag: `book-${booking.id}` });
         } else {
-          col('bookings').add({ id: uid('b'), service: s.id, petId: pid, status: 'upcoming', createdAt: new Date().toISOString(), ...data });
-          toast(`${s.name} booked for ${petName(pid)}.`, 'ok');
+          const created = col('bookings').add({ id: uid('b'), service: s.id, petId: pid, status: 'upcoming', createdAt: new Date().toISOString(), ...data });
+          notify('bookings', 'Booking confirmed', `${s.name} for ${petName(pid)} on ${fmtDate(d.date)}, ${fmtTime(d.time)}`, { url: '#/booking', tag: `book-${created.id}` });
         }
         close();
         if (location.hash.startsWith('#/booking')) emit('refresh');

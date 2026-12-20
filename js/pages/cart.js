@@ -1,7 +1,7 @@
 import * as auth from '../core/auth.js';
 import { getCart, setCart, emit } from '../core/state.js';
 import { addOrder, backendName } from '../core/db.js';
-import { toast } from '../core/notify.js';
+import { toast, notify } from '../core/notify.js';
 import { openModal } from '../components/modal.js';
 import { pageHead, empty, money, disclaimer } from '../components/ui.js';
 import { icon } from '../components/icons.js';
@@ -144,7 +144,7 @@ function openCheckout({ lines, subtotal, delivery, total, hasRx }) {
           await addOrder(order);
           setCart([]);
           close();
-          toast(order.nextRefillDate ? `Order placed. Next refill ${fmtDate(order.nextRefillDate)}.` : 'Order placed.', 'ok');
+          notify('orders', 'Order placed', `${order.orderId} · ${money(order.total)}${order.nextRefillDate ? ` · next refill ${fmtDate(order.nextRefillDate)}` : ''}`, { url: '#/orders', tag: order.orderId });
           location.hash = `#/cart?placed=${order.orderId}`;
         } catch (x) {
           err.textContent = `Could not place the order: ${x.message}`;

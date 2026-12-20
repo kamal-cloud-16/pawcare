@@ -35,6 +35,8 @@ To test on your phone, use the same Wi-Fi and open `http://<your-computer-IP>:80
 | Meal planner | Morning, afternoon and dinner plans for 5 goals per species, plus searchable safe and unsafe food lists |
 | Emergency | GPS location → clinics sorted by distance, with Call (`tel:`) and Directions links; choose a city if location is denied; link to a live map search |
 | Shop & cart | Categories, search and a "for my pet" filter; product details; quantities; free-delivery threshold; Rx flag and prescription check |
+| Notifications | Reminders due, booking confirmed and alerts a day and an hour before, auto-refill due, order placed; per-category switches, test button, catch-up when the app reopens; works on Android Chrome and desktop, and on iPhone after Add to Home Screen |
+| Install & offline | Installable app (PWA) with your logo as the icon; works offline after the first visit |
 | Orders | Saved to an `orders` collection with the customer's name and email; optional auto-refill and next refill date; order history and reorder |
 
 ## Storing orders in Firebase Firestore (optional)
