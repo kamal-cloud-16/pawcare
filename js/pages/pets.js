@@ -1,3 +1,4 @@
+import { maybeAskForAlerts } from '../components/alertsPrompt.js';
 import { col } from '../core/storage.js';
 import { pets, activePet, setActivePet, emit } from '../core/state.js';
 import { toast } from '../core/notify.js';
@@ -133,6 +134,7 @@ export function openPetForm(pet) {
             toast(`${created.name} added!`, 'ok');
             close();
             setActivePet(created.id);
+            if (pets().length === 1) maybeAskForAlerts(`Get reminders and booking alerts for ${created.name}.`);
           }
         } catch (x) {
           err.textContent = x.message;

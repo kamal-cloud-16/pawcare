@@ -9,7 +9,8 @@
 /* ---------- Dashboard ---------- */
 .hero {
   display: flex; gap: 1rem; align-items: center;
-  background: linear-gradient(135deg, var(--primary) 0%, #3e8a75 100%);
+  background: linear-gradient(135deg, var(--primary) 0%, #2d52a0 100%);
+  border-bottom: 4px solid var(--gold);
   color: #fff;
 }
 .hero p { opacity: .9; }
@@ -23,7 +24,7 @@
 }
 .quick .qi { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: var(--primary-50); color: var(--primary); }
 .quick.red .qi { background: var(--danger-50); color: var(--danger); }
-.quick.orange .qi { background: var(--accent-50); color: #c9721f; }
+.quick.orange .qi { background: var(--accent-50); color: var(--accent-600); }
 .quick .ic { width: 22px; height: 22px; }
 
 .mini { display: flex; align-items: center; gap: .75rem; }
@@ -84,7 +85,7 @@
 .meal .tl-icon { background: var(--accent-50); }
 .meal ul { padding-left: 1rem; margin-top: .25rem; }
 .meal li { margin: .15rem 0; }
-.tip { margin-top: .75rem; padding: .75rem; border-radius: var(--radius-sm); background: var(--primary-50); color: var(--primary-600); font-weight: 700; font-size: .875rem; }
+.tip { margin-top: .75rem; padding: .75rem; border-radius: var(--radius-sm); background: var(--accent-50); color: #8a3f08; font-weight: 700; font-size: .875rem; }
 .food-cols { display: grid; gap: .75rem; }
 .food-list { list-style: none; padding: 0; display: grid; gap: .4rem; margin-top: .5rem; }
 .food-list li { display: flex; gap: .5rem; align-items: flex-start; padding: .5rem .6rem; border-radius: var(--radius-sm); background: var(--bg); }
@@ -138,7 +139,7 @@
 
 /* ---------- More / profile ---------- */
 .profile { display: flex; gap: 1rem; align-items: center; }
-.initial { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--primary); color: #fff; font-size: 1.5rem; font-weight: 900; flex: none; }
+.initial { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--accent-600); color: #fff; font-size: 1.5rem; font-weight: 900; flex: none; }
 .menu { padding: .25rem; }
 .menu a, .menu button {
   display: flex; align-items: center; gap: .8rem; width: 100%;

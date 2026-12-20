@@ -16,7 +16,9 @@
 .btn.block { width: 100%; }
 .btn.sm { min-height: 36px; padding: .4rem .85rem; font-size: .875rem; }
 .btn.ghost { background: var(--primary-50); color: var(--primary); }
-.btn.ghost:hover { background: #d8eae2; }
+.btn.ghost:hover { background: #dbe3f3; }
+.btn.accent { background: var(--accent-600); }
+.btn.accent:hover { background: #a94b0a; }
 .btn.danger { background: var(--danger); }
 .btn.danger:hover { background: var(--danger-600); }
 .btn.outline { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1.5px var(--line); }
@@ -36,7 +38,7 @@
 .badge {
   position: absolute; top: 2px; right: 2px;
   min-width: 18px; height: 18px; padding: 0 5px;
-  border-radius: 999px; background: var(--accent); color: #fff;
+  border-radius: 999px; background: var(--accent-600); color: #fff;
   font-size: .7rem; font-weight: 800; line-height: 18px; text-align: center;
 }
 
@@ -66,7 +68,7 @@
 .pill.ok { background: var(--ok-50); color: var(--ok); }
 .pill.warn { background: var(--warn-50); color: var(--warn); }
 .pill.danger { background: var(--danger-50); color: var(--danger); }
-.pill.grey { background: #efede9; color: var(--muted); }
+.pill.grey { background: #f1eadd; color: var(--muted); }
 
 /* Avatar */
 .avatar {
@@ -91,7 +93,7 @@
 .pet-chip span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* Segmented control / chips */
-.seg { display: flex; gap: .25rem; padding: .25rem; margin: 1.25rem 0 .75rem; background: #ebe7e0; border-radius: 999px; }
+.seg { display: flex; gap: .25rem; padding: .25rem; margin: 1.25rem 0 .75rem; background: #f1e7d5; border-radius: 999px; }
 .seg a, .seg button {
   flex: 1; padding: .5rem; border: 0; border-radius: 999px; background: transparent;
   text-align: center; text-decoration: none; color: var(--muted); font-weight: 800; font-size: .875rem;
@@ -150,7 +152,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--p
 .modal-backdrop {
   position: fixed; inset: 0; z-index: 50;
   display: flex; align-items: flex-end; justify-content: center;
-  background: rgba(20, 28, 28, .45);
+  background: rgba(20, 30, 58, .5);
   animation: fade .15s ease-out;
 }
 .sheet {
@@ -178,7 +180,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--p
   z-index: 60; display: grid; gap: .5rem; width: min(92vw, 440px); pointer-events: none;
 }
 .toast {
-  padding: .75rem 1rem; border-radius: 12px; background: #1f2a2a; color: #fff;
+  padding: .75rem 1rem; border-radius: 12px; background: #1b2540; color: #fff;
   font-weight: 700; font-size: .9rem; box-shadow: var(--shadow-lg);
   animation: up .2s ease-out;
 }
@@ -202,7 +204,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--p
 .switch {
   appearance: none; -webkit-appearance: none; flex: none;
   width: 48px; height: 28px; margin: 0; border-radius: 999px;
-  background: #d5d0c7; position: relative; cursor: pointer; transition: background .2s;
+  background: #d8cdb8; position: relative; cursor: pointer; transition: background .2s;
 }
 .switch::after {
   content: ''; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px;
@@ -210,3 +212,16 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--p
 }
 .switch:checked { background: var(--primary); }
 .switch:checked::after { transform: translateX(20px); }
+
+/* Alerts permission sheet */
+.alerts-sheet { text-align: center; padding-bottom: .25rem; }
+.alerts-sheet .bell {
+  display: grid; place-items: center; width: 72px; height: 72px; margin: 0 auto .75rem;
+  border-radius: 50%; background: var(--accent-50); font-size: 2.2rem;
+}
+.alerts-sheet .lead { font-weight: 800; font-size: 1.05rem; margin-bottom: .75rem; }
+.check-list { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: .45rem; text-align: left; }
+.check-list li { display: flex; gap: .5rem; align-items: flex-start; padding: .55rem .7rem; border-radius: var(--radius-sm); background: var(--bg); font-weight: 600; font-size: .9rem; }
+.check-list li::before { content: '✓'; color: var(--ok); font-weight: 900; }
+.alerts-sheet .steps { text-align: left; margin: 0 0 .5rem; }
+.brand-accent { color: var(--accent-600); }

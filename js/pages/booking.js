@@ -1,3 +1,4 @@
+import { maybeAskForAlerts } from '../components/alertsPrompt.js';
 import { col } from '../core/storage.js';
 import { pets, activePet, petName, emit } from '../core/state.js';
 import { toast, notify } from '../core/notify.js';
@@ -149,6 +150,7 @@ function openBookingForm({ services, serviceId, booking }) {
           notify('bookings', 'Booking confirmed', `${s.name} for ${petName(pid)} on ${fmtDate(d.date)}, ${fmtTime(d.time)}`, { url: '#/booking', tag: `book-${created.id}` });
         }
         close();
+        maybeAskForAlerts('Get a heads-up a day and an hour before each booking.');
         if (location.hash.startsWith('#/booking')) emit('refresh');
         else location.hash = '#/booking';
       });

@@ -19,7 +19,7 @@ export function render(el) {
       <button class="btn ghost block mt" id="test">${icon('bell')} Send a test notification</button>`,
     default: `<span class="pill grey">Off</span>
       <p class="small mt">Turn on notifications to get alerts for reminders, bookings, refills and orders.</p>
-      <button class="btn block mt" id="enable">${icon('bell')} Turn on notifications</button>`,
+      <button class="btn accent block mt" id="enable">${icon('bell')} Turn on notifications</button>`,
     denied: `<span class="pill danger">Blocked</span>
       <p class="small mt">Notifications are blocked for this site. To allow them:</p>
       <ul class="small mt">
@@ -66,6 +66,7 @@ export function render(el) {
       <h3>How alerts work</h3>
       <p class="small mt">PawCare checks every minute while it's open or running in the background, and catches up on anything missed as soon as you open it again.</p>
       <p class="muted small mt">${isIOS() && !isStandalone() ? 'iPhone needs the Home Screen app for alerts. ' : ''}Alerts while the app is fully closed would need a push server, which is planned for a future version.</p>
+      <p class="small mt"><strong>Android tip:</strong> install PawCare (Chrome ⋮ → <em>Add to Home screen</em> / <em>Install app</em>) and leave it in your recent apps, so alerts keep arriving while you use other apps.</p>
     </section>`;
 
   el.querySelector('#enable')?.addEventListener('click', async () => {

@@ -9,7 +9,7 @@ export function renderHeader() {
   const pet = activePet();
   const count = cartCount();
   el.innerHTML = `
-    <a href="#/home" class="brand"><img src="assets/icons/icon-192.png" alt=""><span>PawCare</span></a>
+    <a href="#/home" class="brand"><img src="assets/icons/icon-192.png" alt=""><span>Paw<span class="brand-accent">Care</span></span></a>
     <div class="topbar-actions">
       <button class="pet-chip" id="petChip" aria-label="Switch pet, current: ${pet ? esc(pet.name) : 'none'}">${avatar(pet, 'sm')}<span>${pet ? esc(pet.name) : 'Add pet'}</span></button>
       <a href="#/emergency" class="icon-btn danger" aria-label="Emergency vet finder">${icon('alert')}</a>

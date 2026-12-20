@@ -1,7 +1,7 @@
 // PawCare service worker: offline cache (network-first) + notification clicks.
 // Bump VERSION whenever the file list changes.
 
-const VERSION = 'pawcare-v3';
+const VERSION = 'pawcare-v4';
 
 const SHELL = [
   './',
@@ -11,7 +11,7 @@ const SHELL = [
   'js/app.js', 'js/config.js',
   'js/core/auth.js', 'js/core/db.js', 'js/core/notify.js', 'js/core/scheduler.js', 'js/core/state.js', 'js/core/storage.js',
   'js/utils/data.js', 'js/utils/date.js', 'js/utils/geo.js', 'js/utils/html.js', 'js/utils/id.js', 'js/utils/image.js', 'js/utils/validate.js',
-  'js/components/header.js', 'js/components/icons.js', 'js/components/modal.js', 'js/components/nav.js', 'js/components/petSwitcher.js', 'js/components/ui.js',
+  'js/components/alertsPrompt.js', 'js/components/header.js', 'js/components/icons.js', 'js/components/modal.js', 'js/components/nav.js', 'js/components/petSwitcher.js', 'js/components/ui.js',
   'js/pages/booking.js', 'js/pages/cart.js', 'js/pages/dashboard.js', 'js/pages/emergency.js', 'js/pages/health.js', 'js/pages/login.js',
   'js/pages/meals.js', 'js/pages/more.js', 'js/pages/notifications.js', 'js/pages/orders.js', 'js/pages/pets.js', 'js/pages/register.js',
   'js/pages/reminders.js', 'js/pages/shop.js',

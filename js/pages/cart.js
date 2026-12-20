@@ -1,3 +1,4 @@
+import { maybeAskForAlerts } from '../components/alertsPrompt.js';
 import * as auth from '../core/auth.js';
 import { getCart, setCart, emit } from '../core/state.js';
 import { addOrder, backendName } from '../core/db.js';
@@ -146,6 +147,7 @@ function openCheckout({ lines, subtotal, delivery, total, hasRx }) {
           close();
           notify('orders', 'Order placed', `${order.orderId} · ${money(order.total)}${order.nextRefillDate ? ` · next refill ${fmtDate(order.nextRefillDate)}` : ''}`, { url: '#/orders', tag: order.orderId });
           location.hash = `#/cart?placed=${order.orderId}`;
+          if (order.nextRefillDate) maybeAskForAlerts('Get an alert when your auto-refill is due.');
         } catch (x) {
           err.textContent = `Could not place the order: ${x.message}`;
           btn.disabled = false; btn.textContent = 'Place order';

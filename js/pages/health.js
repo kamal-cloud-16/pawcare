@@ -1,3 +1,4 @@
+import { maybeAskForAlerts } from '../components/alertsPrompt.js';
 import { col } from '../core/storage.js';
 import { activePet, emit } from '../core/state.js';
 import { toast } from '../core/notify.js';
@@ -154,6 +155,7 @@ function openHealthForm(pet, type) {
             datetime: `${record.nextDue}T09:00`, active: true, createdAt: new Date().toISOString(),
           });
           toast('Record saved and vaccine reminder added.', 'ok');
+          maybeAskForAlerts('Get an alert on this phone when the next vaccine is due.');
         } else {
           toast('Health record saved.', 'ok');
         }

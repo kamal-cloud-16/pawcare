@@ -6,7 +6,7 @@ body {
   font-size: 16px;
   line-height: 1.45;
   color: var(--text);
-  background: #e9e5de;
+  background: #efe5d3;
   -webkit-font-smoothing: antialiased;
 }
 h1, h2, h3, h4 { margin: 0; line-height: 1.2; font-weight: 800; }

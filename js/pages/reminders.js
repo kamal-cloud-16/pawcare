@@ -1,3 +1,4 @@
+import { maybeAskForAlerts } from '../components/alertsPrompt.js';
 import { col } from '../core/storage.js';
 import { pets, activePet, petName, emit } from '../core/state.js';
 import { toast, permissionState } from '../core/notify.js';
@@ -123,6 +124,7 @@ function openReminderForm() {
         col('reminders').add(rem);
         toast('Reminder saved.', 'ok');
         close();
+        maybeAskForAlerts(`Get an alert on this phone when "${rem.title}" is due.`);
         emit('refresh');
       });
     },

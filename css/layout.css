@@ -16,7 +16,7 @@
   gap: .5rem;
   padding: 0 1rem;
   padding-top: env(safe-area-inset-top);
-  background: rgba(246, 243, 238, .92);
+  background: rgba(251, 245, 234, .94);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
 }
@@ -47,6 +47,8 @@
 }
 .tabbar a svg { width: 24px; height: 24px; }
 .tabbar a.on { color: var(--primary); }
+.tabbar a.on::before { content: ""; position: absolute; top: 0; width: 28px; height: 3px; border-radius: 0 0 3px 3px; background: var(--accent); }
+.tabbar a { position: relative; }
 .tabbar a.on svg { stroke-width: 2.4; }
 
 /* Login / register screens hide the app chrome */

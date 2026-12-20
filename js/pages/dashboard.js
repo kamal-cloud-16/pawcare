@@ -7,7 +7,8 @@ import { esc } from '../utils/html.js';
 import { age, relative, fmtDate, parseLocal, occurrence } from '../utils/date.js';
 import { load } from '../utils/data.js';
 import { HEALTH_TYPES } from './health.js';
-import { permissionState } from '../core/notify.js';
+import { permissionState, toast } from '../core/notify.js';
+import { enableAlerts, openAlertsSheet } from '../components/alertsPrompt.js';
 import { store } from '../core/storage.js';
 
 export const title = 'Home';
@@ -60,7 +61,7 @@ export async function render(el) {
     <div class="card row" id="notifPrompt" style="margin-top:1rem">
       <span class="tl-icon">🔔</span>
       <p class="grow small"><strong>Turn on alerts</strong><br>Reminders, bookings, refills and orders.</p>
-      <a class="btn sm" href="#/notifications">Set up</a>
+      <button class="btn accent sm" id="turnOnAlerts">Turn on</button>
       <button class="icon-btn" id="dismissNotif" aria-label="Dismiss">${icon('x')}</button>
     </div>` : ''}
 
@@ -104,6 +105,10 @@ export async function render(el) {
     </section>` : ''}
   `;
 
+  el.querySelector('#turnOnAlerts')?.addEventListener('click', async () => {
+    if (permissionState() === 'ios-install') { openAlertsSheet(); return; }
+    try { await enableAlerts(); } catch (x) { toast(x.message, 'error'); }
+  });
   el.querySelector('#dismissNotif')?.addEventListener('click', () => {
     store.set('notifyPromptDismissed', true);
     el.querySelector('#notifPrompt')?.remove();
